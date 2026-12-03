@@ -6,8 +6,9 @@ const { meta } = Astro.props;
 ---
 
 <Layout {meta}>
-	<Header />
-	<main>
-		<slot />
-	</main>
+  <a class="chip-link skip-link" href="#main-content">Skip to content</a>
+  <Header />
+  <main id="main-content" tabindex="-1">
+    <slot />
+  </main>
 </Layout>

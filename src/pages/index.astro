@@ -3,73 +3,53 @@ import { SITE } from '~/config';
 import { getCanonical, getHomePermalink } from '~/utils/permalinks';
 import Layout from '~/layouts/PageLayout.astro';
 import LatestPosts from '~/components/blog/LatestPosts.astro';
+import FeaturedProjects from '~/components/widgets/FeaturedProjects.astro';
+import Panel from '~/components/ui/Panel.astro';
 
 const meta = {
-	title: SITE.title,
-	description: SITE.description,
-	canonical: getCanonical(getHomePermalink()),
+  title: SITE.title,
+  description: SITE.description,
+  canonical: getCanonical(getHomePermalink()),
 };
-
-const projects = [
-	{
-		name: 'Einstein',
-		kind: 'Programming language experiment',
-		description: 'What would it take to make Einstein summation notation Turing complete? This experiment answers that with a compiler, examples, and a browser playground.',
-		repo: 'https://github.com/tverderesi/einstein',
-		demo: { href: 'https://tverderesi.github.io/einstein/playground/', label: 'Open the playground' },
-	},
-	{
-		name: 'NowPlayingWidget',
-		kind: 'Native macOS',
-		description: 'A small Swift and WidgetKit companion that surfaces the system-wide Now Playing state on macOS.',
-		repo: 'https://github.com/tverderesi/NowPlayingWidget',
-	},
-	{
-		name: 'Forestask',
-		kind: 'Full-stack web app',
-		description: 'A progressive web app for students and school staff, with a Vite frontend and a GraphQL API.',
-		repo: 'https://github.com/tverderesi/forestask',
-		demo: { href: 'https://forestask-vite.vercel.app/', label: 'Open the demo' },
-	},
-	{
-		name: 'HiWorld Social',
-		kind: 'Full-stack web app',
-		description: 'A social app built with React, GraphQL, and MongoDB, with profiles, posts, likes, and comments.',
-		repo: 'https://github.com/tverderesi/hiworldsocial',
-	},
-];
 ---
 
 <Layout {meta}>
-	<section aria-labelledby="engineering-projects" class="mx-auto max-w-6xl px-6 py-16 sm:px-10 sm:py-20">
-		<p class="mb-3 text-sm font-semibold uppercase tracking-widest text-slate-600 dark:text-slate-300">
-			Thomás Verderesi · Software engineer
-		</p>
-		<h1 id="engineering-projects" class="font-heading text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-5xl">
-			Engineering projects
-		</h1>
-		<p class="mt-4 max-w-2xl text-lg text-slate-700 dark:text-slate-300">
-			I build web apps, small tools, and the occasional experiment that starts with “what if?”
-			Here are a few projects you can explore.
-		</p>
+  <section class="masthead bespoke-grid" aria-labelledby="engineering-projects">
+    <div class="site-wrap">
+      <div class="site-bento">
+        <Panel class="site-bento__title">
+          <p class="kicker">Software engineer / Systems tinkerer</p>
+          <p class="nameplate mt-3" aria-hidden="true">THOMÁS<br />VERDERESI</p>
+          <p class="sr-only">Thomás Verderesi</p>
+        </Panel>
 
-		<ul class="mt-10 grid gap-5 sm:grid-cols-2">
-			{projects.map(({ name, kind, description, repo, demo }) => (
-				<li class="flex flex-col rounded-xl border border-slate-200 p-6 dark:border-slate-700">
-					<p class="text-sm font-medium text-slate-600 dark:text-slate-300">{kind}</p>
-					<h2 class="mt-2 text-xl font-bold text-slate-900 dark:text-slate-100">{name}</h2>
-					<p class="mb-5 mt-2 text-slate-700 dark:text-slate-300">{description}</p>
-					<div class="mt-auto flex flex-wrap gap-x-5 gap-y-2">
-						{demo && <a href={demo.href} class="font-semibold underline underline-offset-4" aria-label={demo.label + ' for ' + name}>{demo.label}</a>}
-						<a href={repo} class="font-semibold underline underline-offset-4" aria-label={'Source code for ' + name}>Source code</a>
-					</div>
-				</li>
-			))}
-		</ul>
-		<a href="https://github.com/tverderesi" class="mt-7 inline-block font-semibold underline underline-offset-4">
-			More projects on GitHub
-		</a>
-	</section>
+        <Panel tone="loud">
+          <p class="kicker">/ Operating notes</p>
+          <dl class="mt-3 grid gap-3">
+            <div><dt class="font-black">Work</dt><dd>Product tools / internal systems / AI interfaces</dd></div>
+            <div><dt class="font-black">Stack</dt><dd>Rails / PHP / React / TypeScript / product glue</dd></div>
+            <div><dt class="font-black">Method</dt><dd>Understand / cut scope / ship / revise / document</dd></div>
+          </dl>
+        </Panel>
 
-	<LatestPosts />
+        <Panel tone="accent" class="site-bento__wide">
+          <p class="kicker mb-2">01 / Selected work</p>
+          <h1 class="display-title" id="engineering-projects">Engineering projects</h1>
+          <p class="mt-4 max-w-2xl text-lg">I build web apps, small tools, and the occasional experiment that starts with “what if?” Here are a few projects you can explore.</p>
+        </Panel>
+      </div>
+      <FeaturedProjects />
+    </div>
+  </section>
+  <LatestPosts />
 </Layout>
+
+<style>
+  .site-bento { display: grid; gap: 1.1rem; }
+  .nameplate { font-size: clamp(1.9rem, 10.2vw, 7.25rem); font-weight: 950; line-height: .85; letter-spacing: -.072em; }
+  @media (min-width: 48rem) {
+    .site-bento { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+    .site-bento__wide { grid-column: 1 / -1; }
+    .nameplate { font-size: clamp(3rem, 7.6vw, 7.25rem); }
+  }
+</style>

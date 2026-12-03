@@ -1,35 +1,19 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { getPermalink } from '~/utils/permalinks';
+
+interface Props {
+  prevUrl?: string;
+  nextUrl?: string;
+  prevText?: string;
+  nextText?: string;
+}
+
 const { prevUrl, nextUrl, prevText = 'Newer posts', nextText = 'Older posts' } = Astro.props;
 ---
 
-{
-	(prevUrl || nextUrl) && (
-		<div class="container flex">
-			<div class="flex flex-row mx-auto container justify-between">
-				<a
-					href={getPermalink(prevUrl, 'raw')}
-					class={`btn px-2 font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white shadow-none mr-2
-      ${!prevUrl ? 'invisible' : ''}`}
-				>
-					<div class="flex flex-row align-middle">
-						<Icon name="tabler:arrow-left" class="w-6 h-6" />
-						<p class="ml-2">{prevText}</p>
-					</div>
-				</a>
-				<a
-					href={getPermalink(nextUrl, 'raw')}
-					class={`btn px-2 font-medium text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white shadow-none ${
-						!nextUrl ? 'invisible' : ''
-					}`}
-				>
-					<div class="flex flex-row align-middle">
-						<span class="mr-2">{nextText}</span>
-						<Icon name="tabler:arrow-right" class="w-6 h-6" />
-					</div>
-				</a>
-			</div>
-		</div>
-	)
-}
+{(prevUrl || nextUrl) && (
+  <nav class="mt-7 flex flex-wrap gap-3" aria-label="Pagination">
+    {prevUrl && <a class="chip-link" rel="prev" href={getPermalink(prevUrl, 'raw')}><span aria-hidden="true">←</span> {prevText}</a>}
+    {nextUrl && <a class="chip-link" rel="next" href={getPermalink(nextUrl, 'raw')}>{nextText} <span aria-hidden="true">→</span></a>}
+  </nav>
+)}

@@ -1,0 +1,61 @@
+---
+import Picture from '~/components/core/Picture.astro';
+import Tags from '~/components/atoms/Tags.astro';
+import Panel from '~/components/ui/Panel.astro';
+import { getPostDetails } from '~/utils/post-details';
+import { findImage } from '~/utils/images';
+import { getPermalink } from '~/utils/permalinks';
+import type { Post } from '~/utils/posts';
+
+interface Props {
+  posts: Post[];
+  compact?: boolean;
+}
+
+const { posts, compact = false } = Astro.props;
+const entries = await Promise.all(posts.map(async (post) => ({
+  post,
+  details: getPostDetails(post),
+  image: await findImage(post.image),
+  href: getPermalink(post.slug, 'post'),
+})));
+---
+
+<ul class:list={['grid gap-5', compact && 'md:grid-cols-2 xl:grid-cols-3']}>
+  {entries.map(({ post, details, image, href }) => (
+    <li>
+      <Panel class="h-full" tone="paper">
+        <article class:list={['post-card', !compact && image && 'post-card--with-image']}>
+          <div class="post-card__text">
+            <p class="kicker">
+              {details.formattedDate && <time datetime={details.dateTime}>{details.formattedDate}</time>}
+              {details.readingTime && <span>{details.formattedDate ? ' / ' : ''}{details.readingTime} min read</span>}
+            </p>
+            {compact ? (
+              <h3 class="card-title mt-3"><a class="strong-link" href={href}>{post.title}</a></h3>
+            ) : (
+              <h2 class="card-title mt-3"><a class="strong-link" href={href}>{post.title}</a></h2>
+            )}
+            {(post.excerpt || post.description) && <p class="mt-3">{post.excerpt || post.description}</p>}
+            {!compact && <Tags tags={post.tags} class="mt-4" />}
+          </div>
+          {image && (
+            <Picture src={image} alt="" class="post-card__image" widths={[400, 800]}
+              sizes="(min-width: 48rem) 240px, 90vw" aspectRatio="16:9" />
+          )}
+        </article>
+      </Panel>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-card { display: grid; gap: 1rem; }
+  .post-card__text { min-width: 0; }
+  .post-card :global(.post-card__image) {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--line);
+  }
+  @media (min-width: 48rem) {
+    .post-card--with-image { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); align-items: start; }
+  }
+</style>

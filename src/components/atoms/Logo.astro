@@ -1,10 +1,17 @@
----
-import Picture from '../core/Picture.astro';
----
+<span class="site-logo">
+  <span aria-hidden="true" class="site-logo__mark">&lt;<span>/</span>&gt;</span>
+  <span>Thomás Verderesi</span>
+</span>
 
-<div class="flex jusitfy-center items-center">
-	<img src={'default.png'} class="object-cover h-8 relative bottom-0" alt="Thomas" />
-	<span class="self-center ml-1 text lg:text-2xl font-extrabold text-gray-900 whitespace-nowrap dark:text-white">
-		Thomas Verderesi</span
-	>
-</div>
+<style>
+  .site-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+  }
+  .site-logo__mark { font: 900 1.4rem/1 var(--mono); letter-spacing: -.12em; }
+  .site-logo__mark span { background: var(--loud); color: #161616; }
+</style>

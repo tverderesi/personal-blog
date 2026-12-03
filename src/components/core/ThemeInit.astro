@@ -1,0 +1,9 @@
+<script is:inline>
+  (() => {
+    let storedTheme;
+    try { storedTheme = localStorage.getItem('theme'); } catch {}
+    const dark = storedTheme === 'dark' ||
+      (storedTheme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.classList.toggle('dark', dark);
+  })();
+</script>

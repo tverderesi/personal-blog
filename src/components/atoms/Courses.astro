@@ -1,5 +1,9 @@
 ---
 import { Icon } from 'astro-icon/components';
+import type { Course } from '~/data/cv';
+
+interface Props { courses: Course[] }
+
 const { courses } = Astro.props;
 ---
 

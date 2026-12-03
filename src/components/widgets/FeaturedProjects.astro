@@ -1,0 +1,23 @@
+---
+import Panel from '~/components/ui/Panel.astro';
+import { featuredProjects } from '~/data/featuredProjects';
+
+const tones = ['technical', 'paper', 'acid', 'paper'] as const;
+---
+
+<ul class="mt-5 grid gap-5 md:grid-cols-2 text-left" aria-label="Featured engineering projects">
+  {featuredProjects.map(({ name, kind, description, repo, demo }, index) => (
+    <li>
+      <Panel tone={tones[index % tones.length]} class="flex h-full flex-col gap-3">
+        <p class="kicker">{kind}</p>
+        <h2 class="card-title">{name}</h2>
+        <p>{description}</p>
+        <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-3">
+          {demo && <a href={demo.href} class="strong-link" aria-label={demo.label + ' for ' + name}>{demo.label}</a>}
+          <a href={repo} class="strong-link" aria-label={'Source code for ' + name}>Source code</a>
+        </div>
+      </Panel>
+    </li>
+  ))}
+</ul>
+<a href="https://github.com/tverderesi" class="chip-link mt-6">More projects on GitHub <span aria-hidden="true">↗</span></a>

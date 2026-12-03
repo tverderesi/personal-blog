@@ -1,5 +1,7 @@
 ---
+interface Props { paragraphs: string[] }
+
 const { paragraphs } = Astro.props;
 ---
 
-{paragraphs.map((paragraph) => <p class="mt-2 prose text-slate-900 dark:text-white text-justify min-w-full">{paragraph}</p>)}
+{paragraphs.map((paragraph) => <p class="mt-2 prose text-slate-900 dark:text-white min-w-full">{paragraph}</p>)}

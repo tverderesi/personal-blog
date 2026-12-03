@@ -7,6 +7,7 @@ import SinglePost from '~/components/blog/SinglePost.astro';
 import { getCanonical, getPermalink, cleanSlug, POST_BASE } from '~/utils/permalinks';
 import { fetchPosts } from '~/utils/posts';
 import { findImage } from '~/utils/images';
+import type { Post } from '~/utils/posts';
 
 export async function getStaticPaths() {
 	if (BLOG?.disabled || BLOG?.post?.disabled) return [];
@@ -22,7 +23,7 @@ export async function getStaticPaths() {
 	}));
 }
 
-const { post } = Astro.props as { post: any };
+const { post } = Astro.props as { post: Post };
 const url = getCanonical(getPermalink(post.slug, 'post'));
 
 const meta = {

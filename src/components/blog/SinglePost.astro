@@ -1,53 +1,53 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Picture from '~/components/core/Picture.astro';
-import PostTags from '~/components/atoms/Tags.astro';
+import Tags from '~/components/atoms/Tags.astro';
 import SocialShare from '~/components/atoms/SocialShare.astro';
+import Panel from '~/components/ui/Panel.astro';
+import { getPostDetails } from '~/utils/post-details';
+import { getBlogPermalink } from '~/utils/permalinks';
+import type { Post } from '~/utils/posts';
 
-import { getFormattedDate } from '~/utils/utils';
+interface Props {
+  post: Omit<Post, 'image'> & { image?: ImageMetadata | string | null };
+  url: URL;
+  backHref?: string;
+  backLabel?: string;
+}
 
-const { post, url } = Astro.props;
+const { post, url, backHref = getBlogPermalink(), backLabel = 'All articles' } = Astro.props;
+const { dateTime, formattedDate, readingTime } = getPostDetails(post);
 ---
 
-<section class="py-8 sm:py-16 lg:py-20 mx-auto">
-	<article>
-		<header class={post.image ? 'text-center' : ''}>
-			<p class="px-4 sm:px-6 lg:max-w-4xl mx-auto">
-				<time datetime={post.publishDate}>{getFormattedDate(post.publishDate)}</time> ~ {Math.ceil(post.readingTime)} min
-				read
-			</p>
-			<h1
-				class="px-4 sm:px-6 max-w-3xl lg:max-w-4xl mx-auto text-4xl md:text-5xl font-bold leading-normal tracking-tighter mb-8 font-heading"
-			>
-				{post.title}
-			</h1>
-			<p class="px-4 sm:px-6 max-w-3xl lg:max-w-4xl mx-auto py-4 italic">
-				{post.description}
-			</p>
-			{
-				post.image ? (
-					<Picture
-						src={post.image}
-						class="max-w-full lg:max-w-6xl mx-auto mt-4 mb-6 sm:rounded-md bg-gray-400 dark:bg-slate-700"
-						widths={[400, 900]}
-						sizes="(max-width: 900px) 400px, 900px"
-						alt={post.description}
-						aspectRatio="16:9"
-					/>
-				) : (
-					<div class="max-w-3xl lg:max-w-4xl mx-auto px-4 sm:px-6">
-						<div class="border-t dark:border-slate-700" />
-					</div>
-				)
-			}
-		</header>
-		<div
-			class="container mx-auto px-6 sm:px-6 max-w-3xl lg:max-w-4xl prose prose-lg lg:prose-xl dark:prose-invert dark:prose-headings:text-slate-300 prose-md prose-headings:font-heading prose-headings:leading-tighter prose-headings:tracking-tighter prose-headings:font-bold prose-a:text-primary-600 dark:prose-a:text-primary-400 prose-img:rounded-md prose-img:shadow-lg mt-8 text-justify"
-		>
-			{post.Content ? <post.Content /> : <Fragment set:html={post.body} />}
-		</div>
-		<div class="container mx-auto px-6 sm:px-6 max-w-3xl lg:max-w-4xl mt-8 flex justify-between flex-col sm:flex-row">
-			<PostTags tags={post.tags} class="mr-5" />
-			<SocialShare url={url} text={post.title} class="mt-5 sm:mt-1 align-middle text-gray-400 dark:text-slate-600" />
-		</div>
-	</article>
-</section>
+<article>
+  <header class="masthead bespoke-grid">
+    <div class="site-wrap">
+      <a href={backHref} class="chip-link mb-4"><span aria-hidden="true">←</span> {backLabel}</a>
+      <Panel tone="technical">
+        <p class="kicker mb-3">
+          {formattedDate && <time datetime={dateTime}>{formattedDate}</time>}
+          {readingTime && <span>{formattedDate ? ' / ' : ''}{readingTime} min read</span>}
+        </p>
+        <h1 class="display-title">{post.title}</h1>
+        {post.description && <p class="mt-5 max-w-3xl text-lg">{post.description}</p>}
+      </Panel>
+    </div>
+  </header>
+
+  <div class="site-wrap mt-9">
+    {post.image && <Picture src={post.image} alt="" class="article-cover mx-auto mb-8" widths={[400, 900]}
+      sizes="(max-width: 900px) 90vw, 900px" aspectRatio="16:9" />}
+    <div class="article-prose prose prose-lg mx-auto dark:prose-invert">
+      <post.Content />
+    </div>
+    <div class="article-actions mx-auto mt-10 flex max-w-[65ch] flex-wrap items-start justify-between gap-4 pt-5">
+      <Tags tags={post.tags} />
+      <SocialShare {url} text={post.title} />
+    </div>
+  </div>
+</article>
+
+<style>
+  .article-actions { border-top: 3px solid var(--line); }
+  :global(.article-cover) { border: 3px solid var(--line); width: min(100%, 56rem); object-fit: cover; }
+</style>
