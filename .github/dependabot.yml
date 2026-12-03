@@ -1,6 +1,16 @@
 version: 2
 updates:
-  - package-ecosystem: 'yarn'
-    directory: '/'
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: 'daily'
+      interval: weekly
+    groups:
+      astro-integrations:
+        patterns: [astro, '@astrojs/*']
+        update-types: [minor, patch]
+      compatible:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
