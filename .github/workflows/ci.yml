@@ -9,14 +9,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
-    name: Typecheck and build
+    name: Typecheck, build, and smoke-test public output
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -39,3 +45,6 @@ jobs:
         run: pnpm build
         env:
           ASTRO_TELEMETRY_DISABLED: "1"
+
+      - name: Test generated public artifacts
+        run: node --test tests/*.test.mjs
