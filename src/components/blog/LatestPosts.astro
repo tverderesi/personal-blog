@@ -1,17 +1,18 @@
 ---
 import { findLatestPosts } from '~/utils/posts';
-import HomeGrid from './HomeGrid.astro';
+import { getBlogPermalink } from '~/utils/permalinks';
+import PostList from './PostList.astro';
 
-const count = 4;
-const posts = await findLatestPosts({ count });
+const posts = await findLatestPosts({ count: 4 });
 ---
 
-<section class="flex flex-col justify-center border-t border-slate-100 dark:border-slate-800">
-	<h5
-		class="text-center my-10 font-bold tracking-tight text-3xl sm:leading-none group font-heading dark:text-slate-100 text-slate-900"
-	>
-		Latest Blog Articles
-	</h5>
-
-	<HomeGrid posts={posts} />
+<section class="site-wrap page-section" aria-labelledby="latest-posts">
+  <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <p class="kicker mb-2">02 / Writing</p>
+      <h2 class="card-title" id="latest-posts">Latest Blog Articles</h2>
+    </div>
+    <a class="chip-link" href={getBlogPermalink()}>All articles <span aria-hidden="true">→</span></a>
+  </div>
+  <PostList {posts} compact />
 </section>

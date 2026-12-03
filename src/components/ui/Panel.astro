@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  tone?: 'paper' | 'accent' | 'acid' | 'signal' | 'loud' | 'technical';
+}
+
+const { tone = 'paper', class: className, ...attributes } = Astro.props;
+---
+
+<div {...attributes} class:list={['panel', className]} data-tone={tone}>
+  <slot />
+</div>

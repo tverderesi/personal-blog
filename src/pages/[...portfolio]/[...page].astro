@@ -1,40 +1,27 @@
 ---
 import { SITE, PORTFOLIO } from '~/config';
-import GitHubProjects from '~/components/widgets/GitHubProjects.astro';
-import Layout from '~/layouts/PageLayout.astro';
-// import BlogList from '~/components/project/List.astro';
-// import Pagination from '~/components/atoms/Pagination.astro';
-
+import FeaturedProjects from '~/components/widgets/FeaturedProjects.astro';
+import Layout from '~/layouts/BlogLayout.astro';
+import { getCanonical, getPortfolioPermalink, PORTFOLIO_BASE } from '~/utils/permalinks';
 import { fetchPosts } from '~/utils/projects';
-import { getCanonical, getPermalink, PORTFOLIO_BASE } from '~/utils/permalinks';
 
 export async function getStaticPaths({ paginate }) {
-	if (PORTFOLIO?.disabled || PORTFOLIO?.blog?.disabled) return [];
-
-	const posts = await fetchPosts();
-
-	return paginate(posts, {
-		params: { portfolio: PORTFOLIO_BASE || undefined },
-		pageSize: PORTFOLIO.postsPerPage,
-	});
+  if (PORTFOLIO.disabled || PORTFOLIO.blog.disabled) return [];
+  const params = { portfolio: PORTFOLIO_BASE || undefined };
+  const projects = await fetchPosts();
+  const pages = paginate(projects, { params, pageSize: PORTFOLIO.postsPerPage });
+  return pages.length > 0 ? pages : [{ params: { ...params, page: undefined } }];
 }
 
-const { page } = Astro.props as { page: any };
-const currentPage = page.currentPage ?? 1;
-
 const meta = {
-	title: `Projects — ${SITE.name}`,
-	description: SITE.description,
-	canonical: getCanonical(getPermalink(PORTFOLIO?.post?.pathname)),
-	ogType: 'project',
-	noindex: currentPage > 1,
+  title: `Portfolio — ${SITE.name}`,
+  description: SITE.description,
+  canonical: getCanonical(getPortfolioPermalink()),
+  ogType: 'website',
 };
 ---
 
-<Layout {meta}>
-	<div class="w-screen">
-		<GitHubProjects />
-		{/* <BlogList posts={posts} /> */}
-		{/* <Pagination page={page} /> */}
-	</div>
+<Layout {meta} label="01 / Selected work">
+  <Fragment slot="title">Portfolio</Fragment>
+  <FeaturedProjects />
 </Layout>
