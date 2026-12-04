@@ -1,7 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
@@ -20,9 +20,6 @@ export default defineConfig({
 	trailingSlash: SITE.trailingSlash ? 'always' : 'never',
 	output: 'static',
 	integrations: [
-		tailwind({
-			applyBaseStyles: false,
-		}),
 		sitemap(),
 		mdx() /* Disable this integration if you don't use Google Analytics (or other external script). */,
 		partytown({
@@ -59,6 +56,7 @@ export default defineConfig({
 		remarkPlugins: [remarkReadingTime],
 	},
 	vite: {
+		plugins: [tailwindcss()],
 		resolve: {
 			alias: {
 				'~': path.resolve(__dirname, './src'),
