@@ -1,12 +1,8 @@
-<div class="flex flex-row justify-center gap-6 items-center mt-5">
-	<a
-		href="https://calendly.com/tverderesi/30min"
-		class="btn bg-primary-500 dark:bg-secondary-500 text-slate-100 hover:dark:bg-secondary-400 hover:bg-primary-400 shadow-none font-bold rounded-2xl"
-		>30 min. meeting</a
-	>
-	<a
-		href="https://calendly.com/tverderesi/1hr-meeting"
-		class="btn bg-primary-500 dark:bg-secondary-500 text-slate-100 hover:dark:bg-secondary-400 hover:bg-primary-400 shadow-none font-bold rounded-2xl"
-		>1 hour meeting</a
-	>
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<div class="mt-4 flex flex-wrap gap-3">
+  <a href="https://calendly.com/tverderesi/30min" class="chip-link">30 min. meeting <Icon name="tabler:arrow-up-right" class="h-4 w-4" aria-hidden="true" /></a>
+  <a href="https://calendly.com/tverderesi/1hr-meeting" class="chip-link">1 hour meeting <Icon name="tabler:arrow-up-right" class="h-4 w-4" aria-hidden="true" /></a>
 </div>

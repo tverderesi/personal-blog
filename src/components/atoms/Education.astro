@@ -5,23 +5,23 @@ interface Props { education: Array<{ title: string; place: string; time: string 
 const { education } = Astro.props;
 ---
 
-<ul class="mt-2 list-inside">
+<ul class="mt-3 grid gap-4">
 	{
 		education.map((degree) => {
 			return (
-				<li class="my-2">
+				<li class="break-words">
 					<span class="flex flex-row items-center">
-						<Icon name="mdi:school" class="w-4 h-4 mr-1 text-primary-500 dark:text-secondary-500" />
+						<Icon name="mdi:school" class="w-4 h-4 mr-1 text-[var(--muted)]" aria-hidden="true" />
 						<strong class="font-semibold">{degree.title}</strong>
 					</span>
 					<ul class="ml-5">
 						<li class="flex flex-row items-center">
-							<Icon name="mdi:map" class="h-4 w-4 mr-1 text-primary-500 dark:text-secondary-500" />
+							<Icon name="mdi:map" class="h-4 w-4 mr-1 text-[var(--muted)]" aria-hidden="true" />
 							{degree.place}
 						</li>
 
 						<li class="flex flex-row items-center">
-							<Icon name="mdi:calendar" class="w-4 h-4 mr-1 text-primary-500 dark:text-secondary-500" />
+							<Icon name="mdi:calendar" class="w-4 h-4 mr-1 text-[var(--muted)]" aria-hidden="true" />
 							{degree.time}
 						</li>
 					</ul>

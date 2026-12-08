@@ -1,82 +1,75 @@
 ---
 import { Icon } from 'astro-icon/components';
 
-type SelectedProject = {
-	title: string;
-	description: string;
-};
+import type { ExperienceItem } from '~/data/cv';
 
-type WorkExperience = {
-	title: string;
-	company: string;
-	period: string;
-	location: string;
-	area: string;
-	summary: string;
-	highlights: string[];
-	selectedProjects?: SelectedProject[];
-	tech: string[];
-};
+interface Props {
+  workExperience: Array<ExperienceItem & { selectedProjectsHref?: string }>;
+}
 
-const { workExperience } = Astro.props as { workExperience: WorkExperience[] };
+const { workExperience } = Astro.props;
 ---
 
 {
 	workExperience.map((work, index) => (
 		<>
-			{index > 0 ? <hr class="border-b-2 border-primary-500 dark:border-secondary-500 mt-4 lg:mt-16" /> : ''}
-			<article class={`pt-4 lg:${index === 0 ? 'pt-16' : 'pt-12'} px-0 lg:px-4 mb-0`}>
-				<div class="flex flex-col gap-2 px-0 py-5 lg:p-5 lg:pb-0">
+			<article class:list={['py-6', { 'border-t-2 border-[var(--line)]': index > 0 }]}>
+				<div class="grid gap-2">
 					<div class="flex flex-col gap-2 lg:flex-row lg:items-center">
-						<h3 class="flex flex-row items-start text-base font-semibold text-slate-900 dark:text-slate-100 lg:items-center lg:text-2xl">
-							<Icon name="mdi:briefcase" class="mr-1 h-6 w-6 text-primary-500 dark:text-secondary-500" />
+						<h3 class="flex flex-row items-start text-xl font-black lg:items-center">
+							<Icon name="mdi:briefcase" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
 							{work.title}
 						</h3>
-						<h4 class="flex flex-row font-semibold text-slate-900 dark:text-slate-100">
-							<Icon name="mdi:office-building" class="mr-1 h-6 w-6 text-primary-500 dark:text-secondary-500" />
+						<p class="flex flex-row font-semibold">
+							<Icon name="mdi:office-building" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
 							{work.company}
-						</h4>
-					</div>
-
-					<div class="flex w-full flex-col gap-2 py-5 font-medium lg:flex-row lg:justify-between lg:p-0">
-						<p class="flex flex-row font-semibold text-slate-900 dark:text-slate-100">
-							<Icon name="mdi:calendar" class="mr-1 h-6 w-6 text-primary-500 dark:text-secondary-500" />
-							<span class="hidden lg:inline">Period</span>
-							<span class="ml-1 font-semibold lg:font-light">{work.period}</span>
-						</p>
-
-						<p class="flex flex-row font-semibold text-slate-900 dark:text-slate-100">
-							<Icon name="mdi:map" class="mr-1 h-6 w-6 text-primary-500 dark:text-secondary-500" />
-							<span class="hidden lg:inline">Location</span>
-							<span class="ml-1 font-semibold lg:font-light">{work.location}</span>
 						</p>
 					</div>
 
-					<p class="flex flex-row font-semibold text-slate-900 dark:text-slate-100">
-						<Icon name="mdi:laptop" class="mr-1 h-6 w-6 shrink-0 text-primary-500 dark:text-secondary-500" />
-						<span class="hidden lg:inline">Area</span>
-						<span class="ml-1 font-semibold lg:font-light">{work.area}</span>
+					<div class="flex flex-col gap-2 py-2 lg:flex-row lg:gap-6">
+						<p class="flex flex-row font-semibold">
+							<Icon name="mdi:calendar" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+							<span class="sr-only lg:not-sr-only">Period</span>
+							<span class="ml-1 text-[var(--muted)]">{work.period}</span>
+						</p>
+
+						<p class="flex flex-row font-semibold">
+							<Icon name="mdi:map" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+							<span class="sr-only lg:not-sr-only">Location</span>
+							<span class="ml-1 text-[var(--muted)]">{work.location}</span>
+						</p>
+					</div>
+
+					<p class="flex flex-row font-semibold">
+						<Icon name="mdi:laptop" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
+						<span class="sr-only lg:not-sr-only">Area</span>
+						<span class="ml-1 text-[var(--muted)]">{work.area}</span>
 					</p>
 
-					<p class="mt-4 text-justify text-slate-900 dark:text-slate-100">{work.summary}</p>
+					<p class="article-prose mt-3">{work.summary}</p>
 
 					<div class="mt-5">
-						<h5 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Highlights</h5>
-						<ul class="mt-2 list-disc list-inside text-slate-900 dark:text-slate-100">
-							{work.highlights.map((highlight) => (
-								<li class="mb-2 text-justify">{highlight}</li>
+						<h4 class="kicker">Highlights</h4>
+						<ul class="mt-2 list-disc space-y-2 pl-5">
+							{work.notes.map((highlight) => (
+								<li>{highlight}</li>
 							))}
 						</ul>
 					</div>
 
-					{work.selectedProjects && work.selectedProjects.length > 0 ? (
+					{work.selectedProjectsHref ? (
 						<div class="mt-5">
-							<h5 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Selected Projects</h5>
+							<h4 class="kicker">Selected Projects</h4>
+							<a class="chip-link mt-3" href={work.selectedProjectsHref}>View portfolio <span aria-hidden="true">→</span></a>
+						</div>
+					) : work.selectedProjects && work.selectedProjects.length > 0 ? (
+						<div class="mt-5">
+							<h4 class="kicker">Selected Projects</h4>
 							<div class="mt-3 grid gap-3 lg:grid-cols-2">
 								{work.selectedProjects.map((project) => (
-									<article class="rounded-md border border-slate-300 p-4 dark:border-slate-700">
-										<h6 class="font-semibold text-slate-900 dark:text-slate-100">{project.title}</h6>
-										<p class="mt-2 text-sm text-slate-700 dark:text-slate-300">{project.description}</p>
+									<article class="border-2 border-[var(--line)] bg-[var(--paper)] p-4">
+										<h5 class="font-semibold">{project.title}</h5>
+										<p class="article-prose mt-2 text-sm">{project.description}</p>
 									</article>
 								))}
 							</div>
@@ -84,10 +77,10 @@ const { workExperience } = Astro.props as { workExperience: WorkExperience[] };
 					) : null}
 
 					<div class="mt-5">
-						<h5 class="text-lg font-semibold text-slate-900 dark:text-slate-100">Technologies</h5>
+						<h4 class="kicker">Technologies</h4>
 						<ul class="mt-3 flex flex-wrap gap-2">
 							{work.tech.map((item) => (
-								<li class="rounded-md bg-slate-200 px-3 py-2 text-sm font-semibold text-slate-900 dark:bg-slate-800 dark:text-slate-100">{item}</li>
+								<li class="border-2 border-[var(--line)] bg-[var(--paper)] px-3 py-1 text-sm font-semibold">{item}</li>
 							))}
 						</ul>
 					</div>

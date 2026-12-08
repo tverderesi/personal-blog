@@ -1,69 +1,40 @@
 ---
-const { languages, maxLevel } = Astro.props;
----
-
-{
-	languages.map(({ title, level, levelName }) => {
-		const width = Math.round((level / maxLevel) * 100);
-		const [first, second] = levelName.split(' - ');
-		return (
-			<div class="mt-2 flex w-[90%] flex-col justify-center items-center mx-auto relative">
-				<h3 class="text-lg mb-1 font-bold text-center">{title}</h3>
-				<div class="w-full h-7 rounded-full bg-gray-300 animation-container">
-					<div
-						class={`progress-bar h-7 rounded-full ${
-							level === maxLevel ? 'rounded' : 'rounded-r'
-						} text-right pr-5 font-bold bg-primary-500 dark:bg-secondary-500 flex items-center justify-end text-white`}
-						style={{ width: '0%' }}
-						data-width={width}
-					>
-						<span>
-							{first} <span class="font-normal ml-2">{second}</span>
-						</span>
-					</div>
-				</div>
-			</div>
-		);
-	})
+interface Props {
+  languages: Array<{ title: string; level: number; levelName: string }>;
+  maxLevel: number;
 }
 
+const { languages, maxLevel } = Astro.props;
+const segments = Array.from({ length: maxLevel });
+---
+
+<ul class="mt-4 grid gap-5">
+  {languages.map(({ title, level, levelName }) => {
+    const [grade, proficiency] = levelName.split(' - ');
+    return (
+      <li class="grid gap-2">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h3 class="font-black">{title}</h3>
+          <span class="text-sm text-[var(--muted)]"><strong>{grade}</strong> {proficiency}</span>
+        </div>
+        <div class="language-meter" style={{ '--levels': maxLevel }} aria-hidden="true">
+          {segments.map((_, index) => <span data-filled={index < level ? '' : undefined} />)}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
 <style>
-	.progress-bar {
-		transition: width 1s ease-in-out;
-		width: 0;
-		border-radius: 999rem;
-	}
-	.progress-bar span {
-		transition: opacity 1s ease-in-out;
-		opacity: 0;
-	}
-
-	.animation-container.animate .progress-bar span {
-		opacity: 1;
-	}
-
-	.animation-container.animate .progress-bar {
-		width: 100%;
-	}
+  .language-meter {
+    display: grid;
+    grid-template-columns: repeat(var(--levels), minmax(0, 1fr));
+    gap: .25rem;
+  }
+  .language-meter span {
+    block-size: .75rem;
+    border: 2px solid var(--line);
+    background: var(--paper);
+  }
+  .language-meter span[data-filled] { background: var(--technical); }
 </style>
-<script>
-	const animationContainers = document.querySelectorAll('.animation-container') as NodeListOf<HTMLElement>;
-	const observer = new IntersectionObserver((entries) => {
-		entries.forEach((entry) => {
-			const progressBar = entry.target.querySelector('.progress-bar') as HTMLElement;
-
-			if (entry.isIntersecting) {
-				const width = progressBar?.getAttribute('data-width');
-				progressBar.style.width = `${width}%`;
-				entry.target.classList.add('animate');
-			} else {
-				progressBar.style.width = '0';
-				entry.target.classList.remove('animate');
-			}
-		});
-	});
-
-	animationContainers.forEach((container) => {
-		observer.observe(container);
-	});
-</script>
