@@ -2,10 +2,10 @@
 import Picture from '~/components/core/Picture.astro';
 import Tags from '~/components/atoms/Tags.astro';
 import Panel from '~/components/ui/Panel.astro';
-import { getPostDetails } from '~/utils/post-details';
+import { getPostDetails } from '~/features/publishing/presentation/post-details';
 import { findImage } from '~/utils/images';
 import { getPermalink } from '~/utils/permalinks';
-import type { Post } from '~/utils/posts';
+import type { Post } from '~/features/publishing/service';
 
 interface Props {
   posts: Post[];

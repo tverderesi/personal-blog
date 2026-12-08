@@ -13,7 +13,7 @@ Use the Node version declared in the CI workflow and the pnpm version in
 pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm build
-node --test tests/*.test.mjs
+node --test tests/*.test.mjs tests/*.test.ts
 ```
 
 Use `pnpm dev` locally to check layout and keyboard navigation. The artifact

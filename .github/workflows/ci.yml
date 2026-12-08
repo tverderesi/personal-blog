@@ -47,4 +47,4 @@ jobs:
           ASTRO_TELEMETRY_DISABLED: "1"
 
       - name: Test generated public artifacts
-        run: node --test tests/*.test.mjs
+        run: node --test tests/*.test.mjs tests/*.test.ts

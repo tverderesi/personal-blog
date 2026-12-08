@@ -5,13 +5,13 @@ import Layout from '~/layouts/BlogLayout.astro';
 import BlogList from '~/components/blog/PostList.astro';
 import Pagination from '~/components/atoms/Pagination.astro';
 
-import { fetchPosts } from '~/utils/posts';
+import { fetchArticles } from '~/features/publishing/service';
 import { getCanonical, getPermalink, cleanSlug, CATEGORY_BASE } from '~/utils/permalinks';
 
 export async function getStaticPaths({ paginate }) {
 	if (BLOG?.disabled || BLOG?.category?.disabled) return [];
 
-	const posts = await fetchPosts();
+	const posts = fetchArticles();
 
 	const categories = new Set();
 	posts.map((post) => {

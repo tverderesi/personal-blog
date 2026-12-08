@@ -1,11 +1,11 @@
-import type { Post } from './posts';
+import type { Frontmatter } from '../entities/publication';
 
 const dateFormatter = new Intl.DateTimeFormat('en-US', {
   dateStyle: 'medium',
   timeZone: 'UTC',
 });
 
-export function getPostDetails({ publishDate, readingTime }: Pick<Post, 'publishDate' | 'readingTime'>) {
+export function getPostDetails({ publishDate, readingTime }: Pick<Frontmatter, 'publishDate' | 'readingTime'>) {
   const timestamp = publishDate ? Date.parse(publishDate) : NaN;
   const date = Number.isFinite(timestamp) ? new Date(timestamp) : undefined;
   return {

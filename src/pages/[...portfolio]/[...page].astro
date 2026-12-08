@@ -3,12 +3,12 @@ import { SITE, PORTFOLIO } from '~/config';
 import FeaturedProjects from '~/components/widgets/FeaturedProjects.astro';
 import Layout from '~/layouts/BlogLayout.astro';
 import { getCanonical, getPortfolioPermalink, PORTFOLIO_BASE } from '~/utils/permalinks';
-import { fetchPosts } from '~/utils/projects';
+import { fetchProjects } from '~/features/publishing/service';
 
 export async function getStaticPaths({ paginate }) {
   if (PORTFOLIO.disabled || PORTFOLIO.blog.disabled) return [];
   const params = { portfolio: PORTFOLIO_BASE || undefined };
-  const projects = await fetchPosts();
+  const projects = fetchProjects();
   const pages = paginate(projects, { params, pageSize: PORTFOLIO.postsPerPage });
   return pages.length > 0 ? pages : [{ params: { ...params, page: undefined } }];
 }
