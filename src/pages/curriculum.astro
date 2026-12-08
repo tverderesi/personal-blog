@@ -1,6 +1,6 @@
 ---
 import { SITE } from '~/config';
-import { getCanonical, getPermalink } from '~/utils/permalinks';
+import { getCanonical, getPermalink, getPortfolioPermalink } from '~/utils/permalinks';
 import Layout from '~/layouts/PageLayout.astro';
 import Panel from '~/components/ui/Panel.astro';
 
@@ -14,6 +14,14 @@ import Education from '~/components/atoms/Education.astro';
 import Courses from '~/components/atoms/Courses.astro';
 import Languages from '~/components/atoms/Languages.astro';
 import { address, contactInfo, courses, downloadLinks, education, experience, languages, profile, strongPoints, summary, techStack } from '~/data/cv';
+
+// Keep the machine-readable CV and PDF experience data intact.
+const webExperience = experience.map((work) => ({
+  ...work,
+  selectedProjectsHref: work.title === 'Freelance Full-stack Software Engineer' && work.company === 'tverderesi.dev'
+    ? getPortfolioPermalink()
+    : undefined,
+}));
 
 const titleClass = 'card-title mb-3';
 
@@ -102,14 +110,14 @@ const jsonLd = {
 
 		<section id="strengths" class={`${cardClass} ${halfWidth} lg:row-span-1`}>
 			<h2 class={titleClass}>STRENGTHS & SKILLS</h2>
-			<ul class="mt-2 list-disc list-inside text-slate-900 dark:text-slate-100">
-				{strongPoints.map((strength) => <li class="mb-2 text-slate-900 dark:text-slate-100 ">{strength}</li>)}
+			<ul class="mt-3 list-disc space-y-2 pl-5">
+				{strongPoints.map((strength) => <li>{strength}</li>)}
 			</ul>
 		</section>
 
 		<section id="work-xp" class={`${cardClass} lg:col-span-2`}>
 			<h2 class={titleClass}>WORK EXPERIENCE</h2>
-			<WorkXP workExperience={experience} />
+			<WorkXP workExperience={webExperience} />
 		</section>
 
 		<div class={`${cardClass} ${halfWidth}`} id="education">

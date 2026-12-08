@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
-const linkClass = 'flex items-start strong-link break-all not-italic';
-const iconClass = 'w-6 h-6 mr-1 shrink-0';
+const linkClass = 'flex items-start strong-link';
+const iconClass = 'mr-2 h-5 w-5 shrink-0 text-[var(--muted)]';
 const { contactInfo } = Astro.props;
 ---
 
@@ -18,6 +18,6 @@ const { contactInfo } = Astro.props;
 	</div>
 
 	<p class="flex">
-		<Icon name="mdi:map-marker-account" class={iconClass} /> Curitiba, Paraná, Brazil (GMT-3)
+		<Icon name="mdi:map-marker-account" class={iconClass} aria-hidden="true" /> Curitiba, Paraná, Brazil (GMT-3)
 	</p>
 </div>
