@@ -2,9 +2,12 @@
 import { SITE } from '~/config';
 import { getCanonical, getHomePermalink } from '~/utils/permalinks';
 import Layout from '~/layouts/PageLayout.astro';
+import { findLatestArticles } from '~/features/publishing/service';
 import LatestPosts from '~/components/blog/LatestPosts.astro';
 import FeaturedProjects from '~/components/widgets/FeaturedProjects.astro';
 import Panel from '~/components/ui/Panel.astro';
+
+const latestArticles = findLatestArticles({ count: 4 });
 
 const meta = {
   title: SITE.title,
@@ -41,7 +44,7 @@ const meta = {
       <FeaturedProjects />
     </div>
   </section>
-  <LatestPosts />
+  <LatestPosts posts={latestArticles} />
 </Layout>
 
 <style>

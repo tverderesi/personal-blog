@@ -1,9 +1,10 @@
 ---
-import { findLatestPosts } from '~/utils/posts';
+import type { Post } from '~/features/publishing/service';
 import { getBlogPermalink } from '~/utils/permalinks';
 import PostList from './PostList.astro';
 
-const posts = await findLatestPosts({ count: 4 });
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
 ---
 
 <section class="site-wrap page-section" aria-labelledby="latest-posts">

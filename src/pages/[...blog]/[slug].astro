@@ -5,14 +5,13 @@ import Layout from '~/layouts/PageLayout.astro';
 import SinglePost from '~/components/blog/SinglePost.astro';
 
 import { getCanonical, getPermalink, cleanSlug, POST_BASE } from '~/utils/permalinks';
-import { fetchPosts } from '~/utils/posts';
+import { fetchArticles, type Post } from '~/features/publishing/service';
 import { findImage } from '~/utils/images';
-import type { Post } from '~/utils/posts';
 
 export async function getStaticPaths() {
 	if (BLOG?.disabled || BLOG?.post?.disabled) return [];
 
-	const posts = await fetchPosts();
+	const posts = fetchArticles();
 
 	return posts.map((post) => ({
 		params: {
