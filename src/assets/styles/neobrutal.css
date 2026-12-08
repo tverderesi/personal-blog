@@ -29,6 +29,7 @@
 }
 
 body {
+  --link-surface: var(--paper);
   background: var(--paper);
   color: var(--ink);
 }
@@ -51,21 +52,24 @@ body {
 .panel {
   min-width: 0;
   border: 3px solid var(--line);
-  background: var(--paper);
+  --link-surface: var(--paper);
+  --link-ink: var(--ink);
+  background: var(--link-surface);
   box-shadow: var(--offset) var(--offset) 0 var(--shadow);
   padding: clamp(1rem, 3.2vw, 2rem);
 }
 
 .panel[data-tone='accent'], .panel[data-tone='acid'], .panel[data-tone='loud'],
 .panel[data-tone='technical'], .panel[data-tone='signal'] {
-  color: #161616;
+  --link-ink: #161616;
+  color: var(--link-ink);
 }
 
-.panel[data-tone='accent'] { background: var(--accent); }
-.panel[data-tone='acid'] { background: var(--acid); }
-.panel[data-tone='loud'] { background: var(--loud); }
-.panel[data-tone='technical'] { background: var(--technical); }
-.panel[data-tone='signal'] { background: var(--signal); }
+.panel[data-tone='accent'] { --link-surface: var(--accent); }
+.panel[data-tone='acid'] { --link-surface: var(--acid); }
+.panel[data-tone='loud'] { --link-surface: var(--loud); }
+.panel[data-tone='technical'] { --link-surface: var(--technical); }
+.panel[data-tone='signal'] { --link-surface: var(--signal); }
 
 .masthead { padding-block: clamp(1.75rem, 5vw, 4rem); }
 .page-section { padding-block: clamp(2.25rem, 6vw, 4.5rem); }
@@ -104,8 +108,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-.strong-link:hover { text-decoration-style: double; }
-
 .chip-link {
   display: inline-flex;
   align-items: center;
@@ -129,8 +131,19 @@ body {
 }
 .article-prose :is(h2, h3, h4, strong, em, code) { color: var(--ink); }
 .article-prose pre code { color: inherit; }
-.article-prose a { color: var(--ink); text-decoration-thickness: .125em; text-underline-offset: .18em; }
-.article-prose a:hover { text-decoration-style: double; }
+.article-prose a { color: var(--link-ink, var(--ink)); text-decoration-thickness: .125em; text-underline-offset: .18em; }
+.strong-link:hover, .article-prose a:hover {
+  color: var(--link-surface);
+  background-color: var(--link-ink, var(--ink));
+  text-decoration: none;
+}
+.article-prose a:hover :is(strong, em, code) { color: inherit; }
+.strong-link:hover:focus-visible, .article-prose a:hover:focus-visible {
+  outline-color: var(--link-ink, var(--ink));
+}
+@media (forced-colors: active) {
+  .strong-link:hover, .article-prose a:hover { text-decoration: underline; }
+}
 .article-prose :is(pre, table) { max-width: 100%; overflow-x: auto; }
 .article-prose table { display: block; }
 .article-prose :not(pre) > code { overflow-wrap: anywhere; }
