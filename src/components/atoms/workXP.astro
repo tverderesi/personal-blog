@@ -18,15 +18,15 @@ const { workExperience } = Astro.props;
 						<p class="font-semibold">{work.company}</p>
 					</header>
 
-					<dl class="flex flex-wrap gap-x-6 gap-y-2 py-2">
+					<dl class="space-y-1 py-2">
 						{[
-							{ label: 'Period', value: work.period, tone: 'technical' },
-							{ label: 'Location', value: work.location, tone: 'acid' },
-							{ label: 'Area', value: work.area, tone: 'loud' },
-						].map(({ label, value, tone }) => (
-							<div class="flex flex-wrap items-baseline gap-x-2">
-								<dt class="kicker role-label" data-tone={tone}>{label}</dt>
-								<dd class="font-semibold text-[var(--muted)]">{value}</dd>
+							{ label: 'Period', value: work.period },
+							{ label: 'Location', value: work.location },
+							{ label: 'Area', value: work.area },
+						].map(({ label, value }) => (
+							<div>
+								<dt class="kicker role-prefix">{label}<span aria-hidden="true">&nbsp;/</span></dt>
+								<dd class="inline font-semibold text-[var(--muted)]">{value}</dd>
 							</div>
 						))}
 					</dl>
@@ -76,14 +76,12 @@ const { workExperience } = Astro.props;
 }
 
 <style>
-  .role-label {
-    background: var(--label-tone);
-    border: 2px solid var(--line);
-    color: #161616;
-    padding: 0 .35rem;
+  .role-prefix {
+    display: inline;
+    white-space: nowrap;
+    margin-inline-end: .35rem;
+    color: #1353a3;
   }
 
-  .role-label[data-tone='technical'] { --label-tone: var(--technical); }
-  .role-label[data-tone='acid'] { --label-tone: var(--acid); }
-  .role-label[data-tone='loud'] { --label-tone: var(--loud); }
+  :global(.dark) .role-prefix { color: #7eccff; }
 </style>

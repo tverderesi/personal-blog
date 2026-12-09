@@ -42,7 +42,7 @@ test('curriculum actions and language levels use the redesign without losing bot
   assert.equal(links.find(({ href }) => href === '/api/curriculum/pt-br.pdf')?.download, 'thomas-verderesi-curriculo-pt-br.pdf');
 });
 
-test('work experience uses visible accent labels for semantic metadata instead of icons', () => {
+test('work experience uses visible slash-delimited prefixes instead of badges or icons', () => {
   const section = [...curriculum.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)]
     .find(([, tag]) => attribute(tag, 'id') === 'work-xp')?.[2];
   assert.ok(section);
@@ -54,14 +54,17 @@ test('work experience uses visible accent labels for semantic metadata instead o
   assert.equal(descriptions.length, roles.length);
   for (const [, description] of descriptions) {
     assert.doesNotMatch(description, /sr-only/);
-    const labels = [...description.matchAll(/<dt\b([^>]*)>([^<]+)<\/dt>/g)].map(([, tag, label]) => [
-      label,
-      attribute(tag, 'data-tone'),
-    ]);
-    assert.deepEqual(labels, [
-      ['Period', 'technical'],
-      ['Location', 'acid'],
-      ['Area', 'loud'],
+    const prefixes = [...description.matchAll(/<dt\b([^>]*)>([^<]+)<span\b([^>]*)>(?:&nbsp;|\u00a0)\/<\/span><\/dt>/g)]
+      .map(([, tag, label, separator]) => [
+        label.trim(),
+        attribute(tag, 'class')?.split(/\s+/).includes('role-prefix'),
+        attribute(tag, 'data-tone'),
+        attribute(separator, 'aria-hidden'),
+      ]);
+    assert.deepEqual(prefixes, [
+      ['Period', true, undefined, 'true'],
+      ['Location', true, undefined, 'true'],
+      ['Area', true, undefined, 'true'],
     ]);
     assert.equal([...description.matchAll(/<dd\b[^>]*>[^<]+<\/dd>/g)].length, 3);
   }
