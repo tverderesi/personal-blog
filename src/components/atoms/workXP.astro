@@ -1,6 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components';
-
 import type { ExperienceItem } from '~/data/cv';
 
 interface Props {
@@ -15,36 +13,23 @@ const { workExperience } = Astro.props;
 		<>
 			<article class:list={['py-6', { 'border-t-2 border-[var(--line)]': index > 0 }]}>
 				<div class="grid gap-2">
-					<div class="flex flex-col gap-2 lg:flex-row lg:items-center">
-						<h3 class="flex flex-row items-start text-xl font-black lg:items-center">
-							<Icon name="mdi:briefcase" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-							{work.title}
-						</h3>
-						<p class="flex flex-row font-semibold">
-							<Icon name="mdi:office-building" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-							{work.company}
-						</p>
-					</div>
+					<header class="grid justify-items-start gap-2">
+						<h3 class="text-xl font-black">{work.title}</h3>
+						<p class="font-semibold">{work.company}</p>
+					</header>
 
-					<div class="flex flex-col gap-2 py-2 lg:flex-row lg:gap-6">
-						<p class="flex flex-row font-semibold">
-							<Icon name="mdi:calendar" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-							<span class="sr-only lg:not-sr-only">Period</span>
-							<span class="ml-1 text-[var(--muted)]">{work.period}</span>
-						</p>
-
-						<p class="flex flex-row font-semibold">
-							<Icon name="mdi:map" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-							<span class="sr-only lg:not-sr-only">Location</span>
-							<span class="ml-1 text-[var(--muted)]">{work.location}</span>
-						</p>
-					</div>
-
-					<p class="flex flex-row font-semibold">
-						<Icon name="mdi:laptop" class="mr-1 h-6 w-6 shrink-0 text-[var(--muted)]" aria-hidden="true" />
-						<span class="sr-only lg:not-sr-only">Area</span>
-						<span class="ml-1 text-[var(--muted)]">{work.area}</span>
-					</p>
+					<dl class="flex flex-wrap gap-x-6 gap-y-2 py-2">
+						{[
+							{ label: 'Period', value: work.period, tone: 'technical' },
+							{ label: 'Location', value: work.location, tone: 'acid' },
+							{ label: 'Area', value: work.area, tone: 'loud' },
+						].map(({ label, value, tone }) => (
+							<div class="flex flex-wrap items-baseline gap-x-2">
+								<dt class="kicker role-label" data-tone={tone}>{label}</dt>
+								<dd class="font-semibold text-[var(--muted)]">{value}</dd>
+							</div>
+						))}
+					</dl>
 
 					<p class="article-prose mt-3">{work.summary}</p>
 
@@ -89,3 +74,16 @@ const { workExperience } = Astro.props;
 		</>
 	))
 }
+
+<style>
+  .role-label {
+    background: var(--label-tone);
+    border: 2px solid var(--line);
+    color: #161616;
+    padding: 0 .35rem;
+  }
+
+  .role-label[data-tone='technical'] { --label-tone: var(--technical); }
+  .role-label[data-tone='acid'] { --label-tone: var(--acid); }
+  .role-label[data-tone='loud'] { --label-tone: var(--loud); }
+</style>
