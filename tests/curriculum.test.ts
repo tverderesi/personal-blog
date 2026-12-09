@@ -41,3 +41,28 @@ test('curriculum actions and language levels use the redesign without losing bot
   assert.equal(links.find(({ href }) => href === '/api/curriculum/en-us.pdf')?.download, 'thomas-verderesi-curriculum-en-us.pdf');
   assert.equal(links.find(({ href }) => href === '/api/curriculum/pt-br.pdf')?.download, 'thomas-verderesi-curriculo-pt-br.pdf');
 });
+
+test('work experience uses visible accent labels for semantic metadata instead of icons', () => {
+  const section = [...curriculum.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)]
+    .find(([, tag]) => attribute(tag, 'id') === 'work-xp')?.[2];
+  assert.ok(section);
+  assert.doesNotMatch(section, /<svg\b/);
+
+  const roles = section.match(/<h3\b/g) ?? [];
+  const descriptions = [...section.matchAll(/<dl\b[^>]*>([\s\S]*?)<\/dl>/g)];
+  assert.ok(roles.length >= 3);
+  assert.equal(descriptions.length, roles.length);
+  for (const [, description] of descriptions) {
+    assert.doesNotMatch(description, /sr-only/);
+    const labels = [...description.matchAll(/<dt\b([^>]*)>([^<]+)<\/dt>/g)].map(([, tag, label]) => [
+      label,
+      attribute(tag, 'data-tone'),
+    ]);
+    assert.deepEqual(labels, [
+      ['Period', 'technical'],
+      ['Location', 'acid'],
+      ['Area', 'loud'],
+    ]);
+    assert.equal([...description.matchAll(/<dd\b[^>]*>[^<]+<\/dd>/g)].length, 3);
+  }
+});
