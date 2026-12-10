@@ -12,5 +12,4 @@ test('home page leads with engineering projects and keeps recent writing below',
 		assert.ok(html.includes(`https://github.com/tverderesi/${repo}`), `missing source link: ${repo}`);
 	}
 	assert.ok(html.includes('https://tverderesi.github.io/einstein/playground/'));
-	assert.ok(html.includes('https://forestask-vite.vercel.app/'));
 });

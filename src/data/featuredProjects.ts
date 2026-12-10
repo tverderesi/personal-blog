@@ -23,9 +23,9 @@ export const featuredProjects: FeaturedProject[] = [
 	{
 		name: 'Forestask',
 		kind: 'Full-stack web app',
-		description: 'A progressive web app for students and school staff, with a Vite frontend and a GraphQL API.',
+		description: 'Complete assignments to grow a forest, then arrange the trees you earn. The demo needs no account.',
 		repo: 'https://github.com/tverderesi/forestask',
-		demo: { href: 'https://forestask-vite.vercel.app/', label: 'Open the demo' },
+		demo: { href: 'https://forestask-vite.vercel.app/demo', label: 'Open the demo' },
 	},
 	{
 		name: 'HiWorld Social',
