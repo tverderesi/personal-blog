@@ -2,7 +2,7 @@ import slug from 'slug';
 
 import { SITE, BLOG, PORTFOLIO } from '~/config';
 
-const trim = (str, ch) => {
+const trim = (str: string, ch: string) => {
 	let start = 0,
 		end = str.length;
 	while (start < end && str[start] === ch) ++start;
@@ -10,15 +10,15 @@ const trim = (str, ch) => {
 	return start > 0 || end < str.length ? str.substring(start, end) : str;
 };
 
-const trimSlash = (s) => trim(trim(s, '/'));
-const createPath = (...params) => {
+const trimSlash = (s: string) => trim(s, '/');
+const createPath = (...params: string[]) => {
 	const paths = params.filter((el) => !!el).join('/');
 	return '/' + paths + (SITE.trailingSlash && paths ? '/' : '');
 };
 
 const basePathname = trimSlash(SITE.basePathname);
 
-export const cleanSlug = (text) => slug(trimSlash(text));
+export const cleanSlug = (text: string) => slug(trimSlash(text));
 
 export const BLOG_BASE = cleanSlug(BLOG?.blog?.pathname);
 export const POST_BASE = cleanSlug(BLOG?.post?.pathname);
@@ -34,7 +34,9 @@ export const PORTFOLIO_TAG_BASE = cleanSlug(PORTFOLIO?.tag?.pathname);
 export const getCanonical = (path = '') => new URL(path, SITE.origin);
 
 /** */
-export const getPermalink = (slug = '', type = 'page') => {
+type LinkKind = 'category' | 'tag' | 'post' | 'raw' | 'page';
+
+export const getPermalink = (slug = '', type: LinkKind = 'page') => {
 	const _slug = cleanSlug(slug);
 
 	switch (type) {

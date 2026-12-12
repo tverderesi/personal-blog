@@ -30,12 +30,12 @@ const {
 	ogType = 'website',
 } = Astro.props;
 
-const image =
-	typeof _image === 'string'
-		? new URL(_image, Astro.site)
-		: _image && typeof _image['src'] !== 'undefined'
-		? new URL(getRelativeUrlByFilePath(_image.src), Astro.site)
+const imagePath = typeof _image === 'string'
+	? _image
+	: _image && typeof _image.src === 'string'
+		? getRelativeUrlByFilePath(_image.src)
 		: null;
+const image = typeof imagePath === 'string' ? new URL(imagePath, Astro.site) : null;
 ---
 
 <meta charset="UTF-8" />
